@@ -455,7 +455,10 @@ function morning(p,s,t){
 const painters=[ice,hutong,drum,beihai,guomao,morning];
 export function view(canvas,index,{thumbnail=false,cover=false}={}){
   const info=config[index];
-  const scale=thumbnail?.93:cover?1.055:.965;
+  const lowSkyline=index===0||index===1||index===3;
+  const gameScale=lowSkyline ? 1.035 : .965;
+  const cardScale=lowSkyline ? .985 : .93;
+  const scale=cover ? 1.055 : thumbnail ? cardScale : gameScale;
   const y=info.y-(thumbnail?(index===4?17:27):cover?4:0);
   const p=new Pixels(canvas,{scale,y});
   const ground=canvas.ownerDocument.createElement('canvas');
