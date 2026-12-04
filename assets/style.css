@@ -13,6 +13,7 @@
 .masthead{min-width:0}
 .byline{color:var(--red);white-space:nowrap;font:650 11px var(--m);letter-spacing:.012em}
 .byline:hover{text-decoration:underline;text-underline-offset:3px}
+.hero .hero-byline{display:inline-block;margin-left:clamp(9px,1.5vw,22px);font-size:clamp(13px,1.55vw,21px);vertical-align:baseline}
 .head-actions{gap:18px;white-space:nowrap}
 .locale-link{border-left:1px solid var(--line);padding:7px 0 7px 13px;font-size:12px;font-weight:700}
 .locale-link:hover{color:var(--red)}

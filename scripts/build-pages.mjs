@@ -42,7 +42,7 @@ function header(lang,links,homepage=false){
   return `  <header class="site-head shell">
     <div class="masthead">
       <a class="brand" href="${links.home}" aria-label="${copy.brandLabel}"><span class="brand-mark" aria-hidden="true"></span><span>BEIJING LIFE</span></a>
-      <a class="byline" href="https://x.com/yazure" aria-label="${copy.profileLabel}">@yazure</a>
+${homepage?'':`      <a class="byline" href="https://x.com/yazure" aria-label="${copy.profileLabel}">@yazure</a>`}
     </div>
     <nav class="head-actions" aria-label="${lang==='en'?'Site navigation':'站点导航'}">
       <a class="head-link" href="${homepage?'':links.home}#collection">${copy.collection} <span aria-hidden="true">↘</span></a>
@@ -79,7 +79,7 @@ function home(lang){
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
         <p class="kicker"><span></span> ${copy.kicker}</p>
-        <h1 id="title" lang="en">BEIJING<br>LIFE<span>.</span></h1>
+        <h1 id="title" lang="en">BEIJING<br>LIFE<span>.</span><a class="byline hero-byline" href="https://x.com/yazure" aria-label="${copy.profileLabel}">@yazure</a></h1>
         <p class="hero-line">${copy.tagline}</p>
         <a class="play-link" href="./06-temple/"><span aria-hidden="true">▶</span> ${copy.play}</a>
       </div>
