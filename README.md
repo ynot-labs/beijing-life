@@ -19,6 +19,7 @@ GitHub Pages 可直接从 `main` 分支根目录发布。页面和资源使用�
 
 ## 制作与参考
 
+- 项目署名 [@yazure](https://x.com/yazure)。
 - 微缩像素表现参考 [Pixel Plays](https://github.com/amirmushichge/pixel-plays)，并查看了其 [Balote](https://github.com/amirmushichge/pixel-plays/tree/main/balote)、[Stari Most](https://github.com/amirmushichge/pixel-plays/tree/main/stari-most) 和 [Tie-Break](https://github.com/amirmushichge/pixel-plays/tree/main/tie-break) 的实际示例。
 - 上游代码采用 [MIT 许可](https://github.com/amirmushichge/pixel-plays/blob/main/LICENSE)，音乐遵循 [独立条款](https://github.com/amirmushichge/pixel-plays/blob/main/MUSIC.md)。本项目独立实现代码与图像，全部音效由 Web Audio 实时合成。
 - 地标轮廓参考 [天坛公园](https://www.tiantanpark.cn/en/Scenic/detail/1396.html)、[北京中轴线地标介绍](https://english.beijing.gov.cn/specials/centralaxis/landmarksalongthecentralaxis/)、[北京市北海公园导览](https://english.beijing.gov.cn/specials/parktours/guidevisitors/beihaipark/index.html)、[KPF 中信大厦](https://www.kpf.com/project/citic-tower-china-zun) 和 [OMA 央视总部](https://www.oma.com/projects/cctv-headquarters)。场景动线、景观距离和人流按小游戏需要缩编。
