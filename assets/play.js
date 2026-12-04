@@ -132,8 +132,9 @@ function aim(event){
   const [gx,gz,gh]=sites.perches[state.score%3];
   const [sx,sy]=camera.project(gx,gz,gh);
   const target=Math.hypot(x-sx,y-sy)<18?[gx,gz]:camera.unproject(x,y,22);
-  state.flagX=clamp(target[0],-74,74);
-  state.flagZ=clamp(target[1],-63,61);
+  state.callX=clamp(target[0],-74,74);
+  state.callZ=clamp(target[1],-63,61);
+  state.callAt=state.t;
 }
 
 stage.addEventListener('pointerdown',event=>{

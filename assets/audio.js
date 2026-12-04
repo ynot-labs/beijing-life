@@ -8,7 +8,9 @@ const palettes={
   whistle:[[0,.30,925,1260,.040,'sine'],[.095,.28,1480,1000,.020,'sine'],[.31,.22,1110,950,.030,'sine']],
   signal:[[0,.10,840,840,.049,'square'],[.15,.11,840,840,.042,'square']],
   twang:[[0,.17,345,185,.048,'triangle'],[.004,.15,564,274,.024,'sine']],
-  rise:[[0,.32,315,905,.060,'sine']]
+  rise:[[0,.32,315,905,.060,'sine']],
+  roast:[[0,.18,192,99,.062,'triangle'],[.017,.13,669,285,.035,'triangle']],
+  ember:[[0,.064,1234,300,.033,'triangle'],[.081,.07,1501,399,.026,'triangle'],[.181,.075,940,215,.022,'triangle']]
 };
 
 export function scheduleSound(context,destination,name,at){

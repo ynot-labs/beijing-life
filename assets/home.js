@@ -22,6 +22,10 @@ for (const index of scenes.keys()){
   for(let i=0;i<36;i++)step(s,1/60,still,quiet);
   if(index===0)press(s,'right',quiet);
   if(index===3)press(s,'left',quiet);
+  if(index===6){
+    s.phase='roasting';
+    s.skin=[1,.28];
+  }
   view(card.querySelector('canvas'),index,{thumbnail:true}).draw(s,1.3);
 }
 

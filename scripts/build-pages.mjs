@@ -7,22 +7,22 @@ const locales={
   'zh-CN':{
     folder:'',language:'EN', switchLabel:'Switch to English', brandLabel:'BEIJING LIFE 首页', profileLabel:'在 X 查看 @yazure',
     collection:'场景收藏', credits:'制作与鸣谢', title:'BEIJING LIFE · 北京生活',
-    description:'六个可以游玩的北京像素微缩场景。从什刹海冰面，到天坛的清晨。',
-    kicker:'北京生活', tagline:'六个北京日常，等你动手。', play:'去天坛晨练',
+    description:'七个可以游玩的北京像素微缩场景，从什刹海的冰面到烤鸭店的果木火。',
+    kicker:'北京生活', tagline:'七个北京日常，等你动手。', play:'去天坛晨练',
     playTemple:'游玩 06 天坛晨练', sceneLabel:'玩法说明和操作按钮在画面下方。',
     score:'当前成绩', controls:'游戏操作', sound:'声音关', reset:'重来', resetLabel:'重新开始（R）', sceneNav:'其他场景',
-    note:'六个北京场景的像素绘制、游戏逻辑和实时合成音效均为本项目制作。',
+    note:'七个北京场景的像素绘制、游戏逻辑和实时合成音效均为本项目制作。',
     upstream:'微缩场景的表现方式参考了 {source}。源项目的代码与音乐采用独立许可。本项目独立实现，未采用源项目的代码、图像或音乐文件。',
     by:'项目署名'
   },
   en:{
     folder:'en/',language:'中文', switchLabel:'切换到中文版', brandLabel:'BEIJING LIFE home', profileLabel:'Find @yazure on X',
     collection:'Collection', credits:'Credits', title:'BEIJING LIFE · Playable Beijing Dioramas',
-    description:'Six playable pixel dioramas of everyday Beijing, from the frozen lake at Shichahai to a morning at the Temple of Heaven.',
-    kicker:'BEIJING, CHINA', tagline:'Six little moments in Beijing. Play them all.', play:'Play Temple of Heaven',
+    description:'Seven playable pixel dioramas of everyday Beijing, from the frozen lake at Shichahai to a wood-fired roast duck oven.',
+    kicker:'BEIJING, CHINA', tagline:'Seven little moments in Beijing. Play them all.', play:'Play Temple of Heaven',
     playTemple:'Play 06 Temple of Heaven Diabolo', sceneLabel:'Controls and instructions are below the scene.',
     score:'Current score', controls:'Game controls', sound:'Sound off', reset:'Reset', resetLabel:'Restart (R)', sceneNav:'More scenes',
-    note:'The pixel art, gameplay and real-time sound effects were made for these six Beijing dioramas.',
+    note:'The pixel art, gameplay and real-time sound effects were made for these seven Beijing dioramas.',
     upstream:'The diorama style draws inspiration from {source}. Its code and music have separate licenses. BEIJING LIFE uses original code, imagery and synthesized audio.',
     by:'Project credit'
   }
@@ -89,7 +89,7 @@ function home(lang){
       </figure>
     </section>
     <section id="collection" class="collection" aria-labelledby="collection-title">
-      <div class="section-head"><h2 id="collection-title">${copy.collection}</h2><span lang="en">${lang==='en'?'01–06':'THE COLLECTION&nbsp; / &nbsp;01–06'}</span></div>
+      <div class="section-head"><h2 id="collection-title">${copy.collection}</h2><span lang="en">${lang==='en'?'01–07':'THE COLLECTION&nbsp; / &nbsp;01–07'}</span></div>
       <div class="scenes" id="scenes"></div>
     </section>
   </main>
