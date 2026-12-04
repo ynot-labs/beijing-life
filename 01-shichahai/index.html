@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="左右交替撑冰，顺着惯性滑过三面小旗。">
+  <title>什刹海冰车 · BEIJING LIFE</title>
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/play.js"></script>
+</head>
+<body class="game" data-scene="0">
+  <header class="site-head shell">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>BEIJING LIFE</a>
+    <a href="../#collection" class="head-back">场景收藏 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="shell game-main">
+    <div class="game-title"><span class="num">01</span><h1>什刹海冰车</h1><span class="en" lang="en">SHICHAHAI ICE SLED</span></div>
+    <div class="stage">
+      <canvas id="scene" width="400" height="296" aria-label="什刹海冰车。玩法说明和操作按钮在画面下方。"></canvas>
+      <p class="feedback" role="status"></p>
+    </div>
+    <p class="status-line" aria-label="当前成绩"></p>
+    <div class="controls" aria-label="游戏操作">
+      <button type="button" class="toggle" id="sound" aria-pressed="false">声音关</button>
+      <button type="button" class="toggle" id="reset" title="重新开始（R）">重来</button>
+    </div>
+    <p class="hint">左右交替撑冰，顺着惯性滑过三面小旗。</p>
+  </main>
+  <nav class="game-nav shell" aria-label="其他场景">
+    <a href="../06-temple/"><span aria-hidden="true">←</span> 天坛晨练</a>
+    <a href="../02-hutong/">胡同鸽哨 <span aria-hidden="true">→</span></a>
+  </nav>
+</body>
+</html>
