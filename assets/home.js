@@ -1,18 +1,21 @@
 import { scenes, stateOf, step, press } from './games.js';
 import { view } from './art.js';
+import { sceneText } from './localization.js';
 
 const gallery=document.querySelector('#scenes');
 const quiet=()=>{};
 const still=new Set();
+const language=document.documentElement.lang;
 
-for (const [index,scene] of scenes.entries()){
+for (const index of scenes.keys()){
+  const scene=sceneText(index,language);
   const card=document.createElement('a');
   card.href='./'+scene.id+'/';
   card.className='scene-card';
   card.innerHTML='<div class="scene-image"><canvas width="400" height="257" aria-hidden="true"></canvas></div><h3 class="scene-title"><span class="num"></span><span class="cn"></span><span class="go" aria-hidden="true">↗</span></h3><p class="scene-meta"><span lang="en"></span></p>';
   card.querySelector('.num').textContent=scene.no;
   card.querySelector('.cn').textContent=scene.title;
-  card.querySelector('.scene-meta span').textContent=scene.en;
+  card.querySelector('.scene-meta span').textContent=scene.description||scene.en;
   gallery.append(card);
   const s=stateOf(index);
   if(index===1||index===2)press(s,'action',quiet);

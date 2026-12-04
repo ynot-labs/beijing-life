@@ -8,3 +8,31 @@
 .scene-title{margin:0}
 .stage,.stage canvas{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .game-main:fullscreen{background:#fff;justify-content:center;width:100%;padding:20px 15px}
+
+.masthead,.head-actions{display:flex;align-items:center;gap:15px}
+.masthead{min-width:0}
+.byline{color:var(--red);white-space:nowrap;font:650 11px var(--m);letter-spacing:.012em}
+.byline:hover{text-decoration:underline;text-underline-offset:3px}
+.head-actions{gap:18px;white-space:nowrap}
+.locale-link{border-left:1px solid var(--line);padding:7px 0 7px 13px;font-size:12px;font-weight:700}
+.locale-link:hover{color:var(--red)}
+html[lang="en"] .hero-line{letter-spacing:.025em}
+html[lang="en"] .game-title h1,html[lang="en"] .scene-title,html[lang="en"] .section-head h2{font-family:var(--s);letter-spacing:-.025em}
+html[lang="en"] .game-nav a:last-child{text-align:right}
+html[lang="en"] .game-title h1{font-size:clamp(24px,3vw,39px)}
+@media(max-width:720px){
+  .masthead{gap:9px}
+  .head-actions{gap:10px}
+  .locale-link{padding-left:9px}
+  html[lang="en"] .scene-title{font-size:15px}
+  html[lang="en"] .scene-meta{margin-left:18px}
+  html[lang="en"] .game .controls{row-gap:6px}
+}
+@media(max-width:350px){
+  .brand{font-size:12px;gap:6px}
+  .brand-mark{width:20px;height:20px}
+  .head-actions{gap:7px}
+  .head-link,.locale-link{font-size:11px;letter-spacing:0}
+  .head-link span{margin-left:0}
+  .locale-link{padding-left:7px}
+}

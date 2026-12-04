@@ -1,5 +1,7 @@
 # BEIJING LIFE · 北京生活
 
+[中文版](https://ynot-labs.github.io/beijing-life/) · [English edition](https://ynot-labs.github.io/beijing-life/en/)
+
 六个可以游玩的北京日常。采用固定 30° 正交像素视角，每个场景可独立分享。桌面可用键盘或鼠标，手机可触摸画面或下方按钮。声音默认关闭，可在任一场景开启。R 重来，F 在受支持的浏览器切换全屏。
 
 | 场景 | 玩法 |
@@ -14,6 +16,8 @@
 ## 运行
 
 无需安装项目依赖。用任意静态服务从本目录启动，例如 `python3 -m http.server 8000`，再打开 [本地预览](http://localhost:8000/)。
+
+可以用 Node.js 运行 `node scripts/build-pages.mjs`，同步生成中英文静态页面。
 
 GitHub Pages 可直接从 `main` 分支根目录发布。页面和资源使用相对路径，支持项目网址子目录。
 

@@ -1,10 +1,12 @@
-import { scenes, stateOf, step, press, status, sites } from './games.js';
+import { stateOf, step, press, sites } from './games.js';
 import { view } from './art.js';
 import { soundboard } from './audio.js';
 import { clamp } from './pixels.js';
+import { sceneText, feedbackText, statusText } from './localization.js';
 
 const index=Number(document.body.dataset.scene);
-const scene=scenes[index];
+const language=document.documentElement.lang;
+const scene=sceneText(index,language);
 const canvas=document.querySelector('#scene');
 const stage=document.querySelector('.stage');
 const controls=document.querySelector('.controls');
@@ -12,7 +14,10 @@ const feedback=document.querySelector('.feedback');
 const statusLine=document.querySelector('.status-line');
 const toggle=document.querySelector('#sound');
 const sound=soundboard();
-const playSound=name=>sound.play(name);
+const playSound=name=>{
+  sound.play(name);
+  soundObserver?.(name,state.t);
+};
 const camera=view(canvas,index);
 const keys=new Set();
 const held=new Map();
@@ -24,11 +29,12 @@ let manual=false;
 let carry=0;
 let paintAt=0;
 let previous=0;
+let soundObserver;
 
 function render(){
   camera.draw(state,reduced.matches?0:state.t);
-  const text=status(state);
-  const message=state.t<state.messageUntil?state.message:'';
+  const text=statusText(state,language);
+  const message=feedbackText(state,language);
   if(statusLine.textContent!==text)statusLine.textContent=text;
   if(feedback.textContent!==message)feedback.textContent=message;
 }
@@ -61,7 +67,7 @@ function stop(source){
 }
 
 function paintSound(){
-  toggle.textContent=sound.enabled?'声音开':'声音关';
+  toggle.textContent=language==='en'?(sound.enabled?'Sound on':'Sound off'):(sound.enabled?'声音开':'声音关');
   toggle.setAttribute('aria-pressed',String(sound.enabled));
 }
 toggle.addEventListener('click',()=>{
@@ -165,9 +171,10 @@ function tick(now){
   previous=now;
   requestAnimationFrame(tick);
 }
-window.advanceTime=(milliseconds)=>{
+window.advanceTime=(milliseconds,observer)=>{
   manual=true;
-  advance(Math.max(0,Number(milliseconds)||0),quiet);
+  if(typeof observer==='function')soundObserver=observer;
+  advance(Math.max(0,Number(milliseconds)||0),soundObserver?playSound:quiet);
   render();
 };
 window.render_game_to_text=()=>JSON.stringify({

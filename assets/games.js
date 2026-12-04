@@ -301,14 +301,3 @@ export function press(s,key,sound){
   if(index===4&&key==='action')signal(s,sound);
   if(index===5&&(key==='action'||key==='up'))diabolo(s,key,sound);
 }
-
-export function status(s){
-  switch(s.index){
-    case 0: return '过旗 '+s.score+'  /  滑速 '+Math.round(Math.hypot(s.vx,s.vz));
-    case 1: return '掠过屋脊 '+s.score+'  /  '+(s.birds?'鸽群在飞':'鸽群待飞');
-    case 2: return '连击 '+s.streak+'  /  最佳 '+s.best;
-    case 3: return '绕荷 '+s.score+'  /  船速 '+Math.round(Math.hypot(s.vx,s.vz));
-    case 4: return ['已过街 '+s.crossed,{car:'车道绿灯',amber:'黄灯',walk:'行人绿灯'}[s.phase]].join('  /  ');
-    default:return '转速 '+Math.round(s.spin*100)+'%  /  接住 '+s.score;
-  }
-}

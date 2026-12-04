@@ -11,6 +11,23 @@ const palettes={
   rise:[[0,.32,315,905,.060,'sine']]
 };
 
+export function scheduleSound(context,destination,name,at){
+  for(const [delay,length,start,end,volume,type] of palettes[name]||[]){
+    const tone=context.createOscillator();
+    const envelope=context.createGain();
+    const startAt=at+delay;
+    tone.type=type;
+    tone.frequency.setValueAtTime(start,startAt);
+    tone.frequency.exponentialRampToValueAtTime(end,startAt+length);
+    envelope.gain.setValueAtTime(.001,startAt);
+    envelope.gain.exponentialRampToValueAtTime(volume,startAt+.025);
+    envelope.gain.exponentialRampToValueAtTime(.001,startAt+length);
+    tone.connect(envelope).connect(destination);
+    tone.start(startAt);
+    tone.stop(startAt+length+.015);
+  }
+}
+
 export function soundboard(){
   let context;
   let master;
@@ -34,23 +51,7 @@ export function soundboard(){
         master.connect(context.destination);
       }
       if(context.state==='suspended')context.resume().catch(()=>{});
-      const notes=palettes[name];
-      if(!notes)return;
-      const at=context.currentTime;
-      for(const [delay,length,start,end,volume,type] of notes){
-        const tone=context.createOscillator();
-        const envelope=context.createGain();
-        const startAt=at+delay;
-        tone.type=type;
-        tone.frequency.setValueAtTime(start,startAt);
-        tone.frequency.exponentialRampToValueAtTime(end,startAt+length);
-        envelope.gain.setValueAtTime(.001,startAt);
-        envelope.gain.exponentialRampToValueAtTime(volume,startAt+.025);
-        envelope.gain.exponentialRampToValueAtTime(.001,startAt+length);
-        tone.connect(envelope).connect(master);
-        tone.start(startAt);
-        tone.stop(startAt+length+.015);
-      }
+      scheduleSound(context,master,name,context.currentTime);
     }
   };
 }

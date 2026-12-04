@@ -6,19 +6,26 @@
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="左右交替撑冰，顺着惯性滑过三面小旗。">
   <title>什刹海冰车 · BEIJING LIFE</title>
+  <link rel="alternate" hreflang="en" href="../en/01-shichahai/">
   <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
   <script type="module" src="../assets/play.js"></script>
 </head>
 <body class="game" data-scene="0">
   <header class="site-head shell">
-    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>BEIJING LIFE</a>
-    <a href="../#collection" class="head-back">场景收藏 <span aria-hidden="true">↗</span></a>
+    <div class="masthead">
+      <a class="brand" href="../" aria-label="BEIJING LIFE 首页"><span class="brand-mark" aria-hidden="true"></span><span>BEIJING LIFE</span></a>
+      <a class="byline" href="https://x.com/yazure" aria-label="在 X 查看 @yazure">@yazure</a>
+    </div>
+    <nav class="head-actions" aria-label="站点导航">
+      <a class="head-link" href="../#collection">场景收藏 <span aria-hidden="true">↘</span></a>
+      <a class="locale-link" href="../en/01-shichahai/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </nav>
   </header>
   <main class="shell game-main">
     <div class="game-title"><span class="num">01</span><h1>什刹海冰车</h1><span class="en" lang="en">SHICHAHAI ICE SLED</span></div>
     <div class="stage">
-      <canvas id="scene" width="400" height="296" aria-label="什刹海冰车。玩法说明和操作按钮在画面下方。"></canvas>
+      <canvas id="scene" width="400" height="296" aria-label="什刹海冰车. 玩法说明和操作按钮在画面下方。"></canvas>
       <p class="feedback" role="status"></p>
     </div>
     <p class="status-line" aria-label="当前成绩"></p>
